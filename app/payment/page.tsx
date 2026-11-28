@@ -1,4 +1,3 @@
-
 import PayForm from "./_components/PayForm"
 
 export default async function PaymentPage({
@@ -6,14 +5,15 @@ export default async function PaymentPage({
 }: {
   searchParams: Promise<{
     canceled?: string
+    plan?: string
+    billing?: string
   }>
 }) {
+  const { canceled, plan, billing } = await searchParams
 
-  const {  canceled } = await searchParams
-
-  if(canceled){
-    console.log("order canceled");
+  if (canceled) {
+    console.log("order canceled")
   }
 
-  return <PayForm canceled={canceled} />
+  return <PayForm canceled={canceled} plan={plan} billing={billing} />
 }

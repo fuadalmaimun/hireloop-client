@@ -16,8 +16,8 @@
 }
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --font-heading: var(--font-manrope);
+    --font-sans: var(--font-geist-sans);
     --font-manrope: var(--font-manrope);
     --font-space-mono: var(--font-space-mono);
     --font-jakarta: var(--font-plus-jakarta);

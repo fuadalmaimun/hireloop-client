@@ -8,7 +8,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <SidebarProvider className="min-h-screen bg-[#010109]">
       <DashboardSidebar />
 
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 font-sans text-white">
         {/* Top bar — mobile menu trigger + brand hint on small screens */}
         <div className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b border-white/[0.06] bg-[#010109]/90 px-3 backdrop-blur-sm sm:px-4">
           <SidebarTrigger className="text-white/85 hover:bg-white/10 hover:text-white" />

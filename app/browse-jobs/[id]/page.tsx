@@ -118,10 +118,7 @@ const BrowseDetailsPage = async ({
               <span className="rounded-lg border border-white/10 bg-white/5 p-3 text-white/60">
                 <Bookmark size={17} />
               </span>
-              <ApplyButton
-                jobId={job._id ?? ""}
-                jobTitle={job.jobTitle}
-              />{" "}
+              <ApplyButton job={job} />{" "}
             </div>
           </div>
         </section>

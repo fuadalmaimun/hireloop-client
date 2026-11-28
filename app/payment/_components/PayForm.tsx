@@ -7,6 +7,11 @@ import { useSession } from "@/lib/auth-client"
 
 import { ArrowLeft, CreditCard, Link2, Lock } from "lucide-react"
 import PayButton from "./PayButton"
+import {
+  getPlanAmountUsd,
+  getPlanById,
+  normalizeBillingCycle,
+} from "@/lib/constants/pricing"
 
 const sectionLabelClass =
   "font-mono text-[10px] tracking-[0.14em] text-white/45 uppercase"
@@ -14,7 +19,15 @@ const SEEKER_PRICE = 20
 const RECRUITER_PRICE = 79
 const BDT_RATE = 127.6666
 
-export default function PayForm({ canceled }: { canceled?: string }) {
+export default function PayForm({
+  canceled,
+  plan,
+  billing,
+}: {
+  canceled?: string
+  plan?: string
+  billing?: string
+}) {
   const [currency, setCurrency] = React.useState<"BDT" | "USD">("BDT")
   const [paying, setPaying] = React.useState(false)
 
@@ -24,9 +37,29 @@ export default function PayForm({ canceled }: { canceled?: string }) {
 
   const isRecruiter = role === "recruiter"
 
-  const planName = isRecruiter ? "Recruiter Pro Plan" : "Seeker Pro Plan"
+  const selectedPlan = getPlanById(plan)
+  const billingCycle = normalizeBillingCycle(billing)
 
-  const USD_PRICE = isRecruiter ? RECRUITER_PRICE : SEEKER_PRICE
+  const planName = selectedPlan
+    ? `${selectedPlan.name} Plan`
+    : isRecruiter
+      ? "Recruiter Pro Plan"
+      : "Seeker Pro Plan"
+
+  // The pricing cards link here with a plan + billing cycle. The amount is
+  // resolved from the shared catalog; outside that flow we keep the original
+  // role-based price.
+  const USD_PRICE = selectedPlan
+    ? getPlanAmountUsd(selectedPlan, billingCycle)
+    : isRecruiter
+      ? RECRUITER_PRICE
+      : SEEKER_PRICE
+
+  const billingNote = selectedPlan
+    ? billingCycle === "yearly"
+      ? "Billed yearly · Save 20%"
+      : "Billed monthly"
+    : "Access to all features"
 
   const amount =
     currency === "BDT"
@@ -49,6 +82,8 @@ export default function PayForm({ canceled }: { canceled?: string }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: formData.get("email"),
+        plan: selectedPlan?.id,
+        billing: billingCycle,
       }),
     })
 
@@ -62,7 +97,7 @@ export default function PayForm({ canceled }: { canceled?: string }) {
         type: "success",
       })
 
-      window.location.href = data.url
+      window.location.assign(data.url)
     } else {
       toast.add({
         title: "Payment failed",
@@ -154,9 +189,7 @@ export default function PayForm({ canceled }: { canceled?: string }) {
                 {planName}
               </p>
 
-              <p className="mt-0.5 text-xs text-white/45">
-                Access to all features
-              </p>
+              <p className="mt-0.5 text-xs text-white/45">{billingNote}</p>
             </div>
 
             <p className="font-manrope text-base font-bold whitespace-nowrap sm:text-lg">

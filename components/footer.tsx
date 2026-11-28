@@ -103,7 +103,7 @@ export default function Footer() {
           </Link>
 
           <Link
-            href="/pricing"
+            href="#pricing"
             className="flex h-10 items-center rounded-lg border border-white/15 bg-white/[0.04] px-4 text-xs font-medium text-white/85 transition-colors hover:bg-white/10 sm:h-11 sm:text-sm"
           >
             View pricing

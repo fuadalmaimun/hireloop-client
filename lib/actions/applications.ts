@@ -10,6 +10,11 @@ export const createApplication = async (data: ApplicationInput) => {
   const api = `${BASE_URL}/applications`
   const response = await protectedMutation(api, "POST", data)
 
+  if (!response.ok) {
+    const message = await response.text()
+    throw new Error(message || "Failed to create application")
+  }
+
   return response.json()
 }
 

@@ -1,19 +1,13 @@
 import Image from "next/image";
 import globeImg from "@/app/images/globe.png";
 import {
-  Search,
-  MapPin,
   BriefcaseBusiness,
   BarChart3,
   UserSearch,
   Star,
 } from "lucide-react";
 
-const trendingPositions = [
-  "Product Designer",
-  "AI Engineering",
-  "Dev-ops Engineer",
-];
+import { HeroSearch } from "@/components/hero-search";
 
 const stats = [
   { value: "50K", label: "Active Jobs", icon: BriefcaseBusiness },
@@ -118,66 +112,8 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Responsive Search Form */}
-        <form
-          action="/jobs"
-          method="get"
-          className="mx-auto mt-6 sm:mt-8 flex max-w-[550px] flex-col sm:flex-row items-stretch sm:items-center overflow-hidden rounded-xl sm:rounded-2xl border border-white/20 bg-[#101010] p-1.5 sm:p-1 shadow-2xl gap-1 sm:gap-0"
-        >
-          {/* Job Search Input */}
-          <label className="flex min-h-10 sm:min-h-11 flex-1 items-center gap-2.5 px-3">
-            <Search className="size-4 shrink-0 text-white/80" />
-            <span className="sr-only">Job title, skill or company</span>
-            <input
-              type="text"
-              name="query"
-              required
-              placeholder="Job title, skill or company"
-              className="w-full bg-transparent text-xs sm:text-sm text-white outline-none placeholder:text-white/55"
-            />
-          </label>
-
-          {/* Vertical Divider for Desktop */}
-          <div className="hidden h-6 w-px bg-white/20 sm:block" />
-
-          {/* Location Input */}
-          <label className="flex min-h-10 sm:min-h-11 flex-1 items-center gap-2.5 border-t border-white/10 sm:border-t-0 px-3">
-            <MapPin className="size-4 shrink-0 text-white/80" />
-            <span className="sr-only">Location or Remote</span>
-            <input
-              type="text"
-              name="location"
-              placeholder="Location or Remote"
-              className="w-full bg-transparent text-xs sm:text-sm text-white outline-none placeholder:text-white/55"
-            />
-          </label>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            aria-label="Search jobs"
-            className="flex h-10 sm:h-10 sm:w-10 items-center justify-center gap-2 rounded-lg bg-[#5c53fe] px-4 sm:px-0 text-xs sm:text-sm font-medium text-white transition-colors hover:bg-[#6c63ff] shrink-0"
-          >
-            <Search className="size-4 text-white" />
-            <span className="sm:hidden font-medium">Search Jobs</span>
-          </button>
-        </form>
-
-        {/* Trending Positions */}
-        <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-1.5 px-2">
-          <span className="mr-1 text-[10px] sm:text-xs text-white/55">
-            Trending Position
-          </span>
-
-          {trendingPositions.map((position) => (
-            <span
-              key={position}
-              className="flex h-6 sm:h-7 items-center rounded-full border border-white/15 bg-[#1a1a1b] px-2.5 sm:px-3 text-[9px] sm:text-[10px] text-white/80 transition-colors hover:border-[#5c53fe]/70 cursor-pointer"
-            >
-              {position}
-            </span>
-          ))}
-        </div>
+        {/* Responsive Search Form + Trending Positions */}
+        <HeroSearch />
       </div>
 
       {/* Globe & Stats Section */}

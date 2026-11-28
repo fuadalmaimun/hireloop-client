@@ -22,8 +22,7 @@ export const monoLabelClass =
   "font-mono text-xs tracking-[0.2em] text-white/75 uppercase"
 
 /** Dark card / table shell used across dashboard pages. */
-export const darkCardClass =
-  "rounded-xl border border-white/10 bg-[#141418]"
+export const darkCardClass = "rounded-xl border border-white/10 bg-[#141418]"
 
 /** Ghost-ish icon buttons (view/edit actions). */
 export const ghostIconButtonClass =
@@ -35,16 +34,18 @@ export const pageContainerClass =
 
 /** Dashboard page heading (Manrope, responsive size). */
 export const pageTitleClass =
-  "font-manrope text-2xl font-bold tracking-tight sm:text-[28px]"
+  "font-manrope text-2xl font-bold tracking-tight text-white sm:text-[28px]"
 
 /** Dashboard page subtitle under the title. */
-export const pageDescClass = "mt-1.5 max-w-lg text-sm text-white"
+export const pageDescClass = "mt-1.5 max-w-lg text-sm text-white/60"
 
 /** Small stat card used in the stat strip above tables. */
-export const statCardClass = "rounded-xl border border-white/10 bg-[#0d0d10] p-4"
+export const statCardClass =
+  "rounded-xl border border-white/10 bg-[#0d0d10] p-4"
 
 /** Big numeric value inside a stat card. */
-export const statValueClass = "mt-1 font-manrope text-3xl font-bold tracking-tight"
+export const statValueClass =
+  "mt-1 font-manrope text-3xl font-bold tracking-tight text-white"
 
 /** Primary action button (violet glow) — matches the Figma CTA. */
 export const primaryButtonClass =

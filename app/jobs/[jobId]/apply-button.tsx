@@ -7,6 +7,7 @@ import { CheckCircle2, SendHorizonal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { useSession } from "@/lib/auth-client"
+import { getUserPremiumById } from "@/lib/api/users-client"
 import {
   createApplication,
   getApplicationForJob,
@@ -66,9 +67,12 @@ export function ApplyButton({ job }: { job: JobFormData }) {
 
     try {
       // Free plan: once the seeker has hit the cap, send them to payment.
-      const { count } = await getApplicationsCount(user.id)
+      const [premiumResult, { count }] = await Promise.all([
+        getUserPremiumById(user.id),
+        getApplicationsCount(`applicantId=${encodeURIComponent(user.id)}`),
+      ])
 
-      if (count >= FREE_APPLICATION_LIMIT) {
+      if (!premiumResult.premium && count >= FREE_APPLICATION_LIMIT) {
         setLoading(false)
         toast.add({
           title: "Free application limit reached",

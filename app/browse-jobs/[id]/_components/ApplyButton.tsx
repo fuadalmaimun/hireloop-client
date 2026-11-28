@@ -6,17 +6,16 @@ import { ArrowUpRight } from "lucide-react"
 import { toast } from "sonner"
 
 import { useSession } from "@/lib/auth-client"
-import { applyToJob } from "@/lib/actions/jobs"
-import { getApplicationsCount } from "@/lib/actions/applications"
+import {
+  createApplication,
+  getApplicationsCount,
+} from "@/lib/actions/applications"
 import { getUserPremiumById } from "@/lib/api/users-client"
+import type { JobFormData } from "@/lib/types/job"
 
-const ApplyButton = ({
-  jobId,
-  jobTitle,
-}: {
-  jobId: string
-  jobTitle: string
-}) => {
+const FREE_APPLICATION_LIMIT = 10
+
+const ApplyButton = ({ job }: { job: JobFormData }) => {
   const router = useRouter()
   const { data: session, isPending } = useSession()
   const [loading, setLoading] = useState(false)
@@ -26,7 +25,7 @@ const ApplyButton = ({
   const handleApply = async () => {
     if (!user) {
       toast.error("Please sign in to apply")
-      router.push(`/sign-in?redirectTo=/browse-jobs/${jobId}`)
+      router.push(`/sign-in?redirectTo=/browse-jobs/${job._id}`)
       return
     }
 
@@ -42,28 +41,34 @@ const ApplyButton = ({
       const premiumResult = await getUserPremiumById(user.id)
       console.log(premiumResult)
 
-      const countResult = await getApplicationsCount(user.id)
+      const countResult = await getApplicationsCount(
+        `applicantId=${encodeURIComponent(user.id)}`
+      )
 
-      if (!premiumResult.premium && countResult.count >= 2) {
+      if (!premiumResult.premium && countResult.count >= FREE_APPLICATION_LIMIT) {
         toast.warning("You've reached your free application limit")
         router.push("/payment")
         return
       }
 
-      const application = {
-        jobId,
-        userId: user.id,
-        email: user.email,
-        jobTitle,
-      }
+      const res = await createApplication({
+        jobId: job._id ?? "",
+        jobRef: job.ref || "",
+        jobTitle: job.jobTitle,
+        companyName: job.companyName,
+        location: job.location || "",
+        jobType: job.jobType || "",
+        workplaceType: job.workplaceType || "",
+        applicantId: user.id,
+        applicantName: user.name || "",
+        applicantEmail: user.email || "",
+      })
 
-      const res = await applyToJob(application)
-
-      if (res.insertedId) {
+      if (res?.alreadyApplied) {
+        toast.info("You already applied to this job")
+      } else {
         toast.success("Application submitted successfully!")
         router.push("/browse-jobs")
-      } else {
-        toast.error("Application failed. Please try again.")
       }
     } catch (error) {
       console.error("Application error:", error)
